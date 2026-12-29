@@ -1,1 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parsel Hasat Takip</title>
+</head>
+<body style="font-family:sans-serif;padding:20px;">
+  <h2>Hasat Takip (Bulut Bağlantısı)</h2>
+  <p id="durum">Bağlanıyor...</p>
 
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://jnafkhtxygkxxmlhkuiw.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Nrg-5UWjPtcEMr6M1eIDlA_YM8D_nBP";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { error } = await supabase.from("harvest_records").select("id").limit(1);
+
+    document.getElementById("durum").textContent = error
+      ? "Bağlantı hatası: " + error.message
+      : "Veritabanına bağlandı, tablo hazır.";
+  </script>
+</body>
+</html>
